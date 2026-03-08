@@ -29,6 +29,7 @@ Flask-based Instagram clone backend with MySQL database and 70+ REST APIs.
 - **Close Friends** - Share stories with select people
 
 ### 🔜 Coming Soon Features
+- **Two-Factor Authentication (2FA)** - 🔐 Preview Available! Enhanced account security with authenticator apps
 - **Live Streaming** - Go live and interact with followers in real-time
 - **Video Calls** - One-on-one and group video calls
 - **Voice Messages** - Send voice notes in DMs
@@ -36,7 +37,6 @@ Flask-based Instagram clone backend with MySQL database and 70+ REST APIs.
 - **Shopping/Products** - Tag products in posts and stories
 - **IGTV** - Long-form video content
 - **Insights/Analytics** - View post performance and engagement metrics
-- **Two-Factor Authentication** - Enhanced account security
 - **Email Verification** - Verify user email addresses
 - **Password Reset** - Forgot password functionality
 - **Report Content** - Report inappropriate posts/users
@@ -157,7 +157,13 @@ Flask-based Instagram clone backend with MySQL database and 70+ REST APIs.
 - POST `/api/follow/<user_id>`
 - DELETE `/api/follow/<user_id>`
 
-## Total APIs: 70+
+### Two-Factor Authentication - Preview (4 APIs) 🔐
+- POST `/api/2fa/enable` - Enable 2FA (coming soon)
+- POST `/api/2fa/disable` - Disable 2FA (coming soon)
+- POST `/api/2fa/verify` - Verify 2FA code (coming soon)
+- GET `/api/2fa/status` - Check 2FA status (works now!)
+
+## Total APIs: 74+ (70+ Active + 4 Preview)
 
 ## 📊 Test Results
 
@@ -166,16 +172,21 @@ Flask-based Instagram clone backend with MySQL database and 70+ REST APIs.
 - File upload endpoints require manual testing
 - See `TEST_RESULTS.md` for detailed report
 
+**Preview Features:** 4 2FA endpoints available for testing
+- See `COMING_SOON_2FA.md` for 2FA documentation
+
 ## 📦 What's Included
 
-- **70+ REST APIs** - Complete Instagram functionality
+- **74+ REST APIs** - Complete Instagram functionality (70+ active + 4 preview)
 - **Postman Collection** - Ready-to-use API collection
 - **Automated Tests** - Python test script included
+- **Dummy Data Script** - Seed database with test data
 - **Clean Architecture** - Models, Services, Routes, Schemas
 - **MySQL Database** - Production-ready schema
 - **JWT Authentication** - Secure token-based auth
 - **Error Handling** - Consistent error responses
 - **Documentation** - Complete API documentation
+- **2FA Preview** - Coming soon feature available for testing
 
 ## Setup
 
@@ -231,10 +242,22 @@ Authorization: Bearer <access_token>
 python3 test_apis.py
 ```
 
+### Test 2FA Preview (Coming Soon Feature)
+```bash
+# Login first
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"john_doe","password":"password123"}'
+
+# Check 2FA status
+curl -X GET http://localhost:5000/api/2fa/status \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
 ### Import Postman Collection
 1. Open Postman
 2. Import `Instagram_Backend_API.postman_collection.json`
-3. Start testing all 70+ APIs
+3. Start testing all 74+ APIs
 
 ## 💻 Tech Stack
 
@@ -249,8 +272,8 @@ python3 test_apis.py
 ```
 instagram_backend/
 ├── app/
-│   ├── models/          # Database models (16 models)
-│   ├── routes/          # API endpoints (18 route files)
+│   ├── models/          # Database models (17 models)
+│   ├── routes/          # API endpoints (19 route files)
 │   ├── services/        # Business logic (7 services)
 │   ├── schemas/         # Response serializers (5 schemas)
 │   ├── utils/           # Helper functions (3 utilities)
@@ -260,9 +283,11 @@ instagram_backend/
 ├── tests/              # Test files
 ├── scripts/            # Utility scripts
 ├── run.py              # Application entry point
+├── init_db.py          # Database initialization
 ├── requirements.txt    # Python dependencies
 ├── .env                # Environment variables
-└── README.md           # Documentation
+├── README.md           # Documentation
+└── GIT_WORKFLOW.md     # Git best practices
 ```
 
 ## 👥 Contributing

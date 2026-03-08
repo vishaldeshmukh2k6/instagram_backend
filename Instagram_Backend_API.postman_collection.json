@@ -1,7 +1,7 @@
 {
 	"info": {
 		"name": "Instagram Backend API",
-		"description": "Complete API collection for Instagram Backend with 70+ endpoints",
+		"description": "Complete API collection for Instagram Backend with 74+ endpoints (70+ active + 4 preview)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"variable": [
@@ -714,6 +714,51 @@
 						"method": "DELETE",
 						"header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
 						"url": "{{base_url}}/api/follow/2"
+					}
+				}
+			]
+		},
+		{
+			"name": "Two-Factor Authentication (Preview)",
+			"item": [
+				{
+					"name": "Get 2FA Status",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+						"url": "{{base_url}}/api/2fa/status"
+					}
+				},
+				{
+					"name": "Enable 2FA (Coming Soon)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+						"url": "{{base_url}}/api/2fa/enable"
+					}
+				},
+				{
+					"name": "Disable 2FA (Coming Soon)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"123456\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": "{{base_url}}/api/2fa/disable"
+					}
+				},
+				{
+					"name": "Verify 2FA Code (Coming Soon)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"123456\"\n}"
+						},
+						"url": "{{base_url}}/api/2fa/verify"
 					}
 				}
 			]
